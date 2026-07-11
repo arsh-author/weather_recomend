@@ -1,0 +1,11 @@
+# Netlify deploys this as a static site — no build step, no server.
+[build]
+  publish = "."
+  # No build command needed; the app is plain static HTML/CSS/JS.
+
+# SPA-style fallback is unnecessary (everything is served from index.html),
+# but redirect all unknown paths to the root so deep links still load.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

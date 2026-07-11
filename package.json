@@ -1,0 +1,11 @@
+{
+  "name": "monsoon-sentinel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Client-side generative-AI monsoon preparedness web app — no backend server.",
+  "scripts": {
+    "test": "node tests/engine.test.mjs",
+    "serve": "python -m http.server 8000"
+  }
+}

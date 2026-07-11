@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Monsoon Sentinel — generative-AI monsoon preparedness for families and communities: personalised plans, weather guidance, checklists, travel advisories, safety tips and live alerts in your language.">
+  <title>Monsoon Sentinel — AI Monsoon Preparedness</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar glass-panel">
+    <div class="brand">
+      <span class="logo-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 16.9A7 7 0 1 1 8.6 6.6"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1>Monsoon Sentinel</h1>
+        <p>Generative-AI preparedness for families &amp; communities</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <label class="field">
+        <span>Location</span>
+        <input id="location" value="Mumbai, IN" aria-label="Location">
+      </label>
+      <label class="field">
+        <span>Language</span>
+        <select id="lang" aria-label="Output language">
+          <option value="en">English</option><option value="hi">हिन्दी</option>
+          <option value="bn">বাংলা</option><option value="ta">தமிழ்</option>
+          <option value="es">Español</option><option value="fr">Français</option>
+        </select>
+      </label>
+      <div class="engine-badge" id="engineBadge" title="Generation runs in your browser">
+        <span class="dot" aria-hidden="true"></span><span id="engineLabel">On-device</span>
+      </div>
+      <details class="ai-settings">
+        <summary>AI settings</summary>
+        <div class="ai-card" role="group" aria-label="AI provider settings">
+          <p class="ai-note">Optional: connect a model for fully AI-generated answers. Your key stays in this browser (localStorage) and calls the provider directly — no server.</p>
+          <label class="field"><span>Provider</span>
+            <select id="aiProvider" aria-label="AI provider">
+              <option value="gemini">Google Gemini</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+            </select></label>
+          <label class="field wide"><span>API key</span>
+            <input id="aiKey" type="password" autocomplete="off" placeholder="Paste your API key" aria-label="API key"></label>
+          <label class="field wide"><span>Model (optional)</span>
+            <input id="aiModel" placeholder="e.g. gemini-1.5-flash" aria-label="Model name"></label>
+          <div class="ai-actions">
+            <button class="ghost-btn" id="aiSave" type="button">Save</button>
+            <button class="ghost-btn" id="aiClear" type="button">Use on-device</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-h">
+    <h2 id="hero-h">Be monsoon-ready, before the skies open.</h2>
+    <p>Monsoon Sentinel turns your household profile and the live weather outlook into
+       personalised, multilingual safety guidance — with real-time alerts before, during and after the storm.</p>
+    <ul class="hero-tags" aria-label="Capabilities">
+      <li>Personalised plans</li><li>Weather-aware</li><li>Checklists</li>
+      <li>Travel advisories</li><li>Safety tips</li><li>Multilingual</li><li>Live alerts</li>
+    </ul>
+  </section>
+
+  <div id="alertBanner" class="alert-banner hidden" role="alert" aria-live="assertive"></div>
+
+  <main id="main">
+    <section class="profile glass-panel" aria-labelledby="profile-h">
+      <div class="profile-head">
+        <h2 id="profile-h">Household Profile</h2>
+        <button class="primary-btn" id="genPlan" type="button">Generate my plan</button>
+      </div>
+      <div class="profile-grid">
+        <label class="field"><span>Household size</span>
+          <input type="number" id="pSize" min="1" max="20" value="4" aria-label="Household size"></label>
+        <label class="field"><span>Housing</span>
+          <select id="pHousing" aria-label="Housing type">
+            <option value="ground_flood_prone">Ground / flood-prone</option>
+            <option value="ground_safe">Ground / elevated</option>
+            <option value="upper_floor">Upper floor</option>
+            <option value="makeshift">Makeshift</option></select></label>
+        <label class="field"><span>Vulnerable members</span>
+          <select id="pVuln" aria-label="Vulnerable members">
+            <option value="">None</option><option value="elderly">Elderly</option>
+            <option value="infants">Infants</option><option value="medical">Medical</option>
+            <option value="mixed">Multiple</option></select></label>
+        <label class="field"><span>Connectivity</span>
+          <select id="pConn" aria-label="Connectivity">
+            <option value="smart">Smartphone</option><option value="basic">Basic/SMS</option>
+            <option value="unreliable">Unreliable</option></select></label>
+        <label class="field"><span>Pets / livestock</span>
+          <select id="pPets" aria-label="Pets or livestock">
+            <option value="none">None</option><option value="pets">Pets</option>
+            <option value="livestock">Livestock</option><option value="both">Both</option></select></label>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Feature sections">
+      <button class="tab active" data-tab="plan" type="button" aria-selected="true">Plan</button>
+      <button class="tab" data-tab="weather" type="button" aria-selected="false">Weather</button>
+      <button class="tab" data-tab="checklist" type="button" aria-selected="false">Checklist</button>
+      <button class="tab" data-tab="travel" type="button" aria-selected="false">Travel</button>
+      <button class="tab" data-tab="safety" type="button" aria-selected="false">Safety</button>
+      <button class="tab" data-tab="community" type="button" aria-selected="false">Community</button>
+      <button class="tab" data-tab="assistant" type="button" aria-selected="false">Assistant</button>
+    </nav>
+
+    <div class="panels">
+      <section class="panel active glass-panel" data-panel="plan" aria-label="Preparedness plan">
+        <div id="planOut" class="output">Press <b>Generate my plan</b>.</div>
+      </section>
+
+      <section class="panel glass-panel" data-panel="weather" aria-label="Weather guidance" hidden>
+        <div id="weatherFeed" class="weather-feed" aria-label="5-day outlook"></div>
+        <div id="weatherOut" class="output"></div>
+        <button class="ghost-btn" id="genWeather" type="button">Get guidance</button>
+      </section>
+
+      <section class="panel glass-panel" data-panel="checklist" aria-label="Emergency checklist" hidden>
+        <button class="ghost-btn" id="genChecklist" type="button">Generate checklist</button>
+        <div id="checklistOut" class="checklist"></div>
+      </section>
+
+      <section class="panel glass-panel" data-panel="travel" aria-label="Travel advisory" hidden>
+        <label class="field wide"><span>Route / destination</span>
+          <input id="travelRoute" placeholder="Home → station" aria-label="Route or destination"></label>
+        <button class="ghost-btn" id="genTravel" type="button">Get advisory</button>
+        <div id="travelOut" class="output"></div>
+      </section>
+
+      <section class="panel glass-panel" data-panel="safety" aria-label="Safety recommendations" hidden>
+        <div class="chip-row" id="safetyTopics" role="group" aria-label="Safety topic">
+          <button class="chip active" data-topic="flooding" type="button">Flooding</button>
+          <button class="chip" data-topic="lightning" type="button">Lightning</button>
+          <button class="chip" data-topic="water" type="button">Water</button>
+          <button class="chip" data-topic="health" type="button">Health</button>
+          <button class="chip" data-topic="evacuation" type="button">Evacuation</button>
+        </div>
+        <div id="safetyOut" class="output"></div>
+      </section>
+
+      <section class="panel glass-panel" data-panel="community" aria-label="Community network" hidden>
+        <div class="community-grid">
+          <div>
+            <h3>Neighbourhood feed</h3>
+            <div id="communityFeed" class="community-feed" aria-live="polite"></div>
+          </div>
+          <div>
+            <h3>Broadcast a local alert</h3>
+            <label class="field wide"><span>Message</span>
+              <textarea id="communityMsg" rows="3" placeholder="Street flooded near the temple — avoid the underpass." aria-label="Local alert message"></textarea></label>
+            <button class="ghost-btn" id="broadcastBtn" type="button">Broadcast to neighbourhood</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel glass-panel" data-panel="assistant" aria-label="AI assistant" hidden>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form">
+          <label class="visually-hidden" for="chatInput">Ask a question</label>
+          <input id="chatInput" placeholder="Ask: what should I do if water enters my home tonight?" autocomplete="off">
+          <button class="primary-btn" type="submit">Send</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Monsoon Sentinel</span>
+    <span>On-device generative preparedness · no account, no server</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

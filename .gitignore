@@ -1,0 +1,11 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Local preview / temp
+_check.py
+*.log
+.DS_Store
+
+# Secrets — never commit API keys; they live in the browser's localStorage.
+.env
